@@ -8,14 +8,6 @@ export function main() {
 
     let opcao: number;
 
-    //Obejeto da Classe conta (Teste)
-    const conta: Conta =  new Conta(1,123,1,"Gabriel",1000000);
-    conta.visualizar();
-    conta.sacar(10500);
-    conta.visualizar();
-    conta.depositar(12500);
-    conta.visualizar();
-
     // Objeto da Classe ContaCorrente (Teste)
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
     contacorrente.visualizar();
@@ -31,6 +23,7 @@ export function main() {
     contapoupanca.visualizar();
     contapoupanca.depositar(1000);
     contapoupanca.visualizar();
+    // Objeto da Classe ContaPoupanca (teste)
 
     while (true) {
 
