@@ -1,12 +1,16 @@
-import readlinesync = require("readline-sync");
+import leia = require("readline-sync");
 import { colors } from './src/util/Colors';
 import { Conta } from "./src/model/Conta";
 import { ContaCorrente } from './src/model/ContaCorrente';
 import { ContaPoupanca } from './src/model/ContaPoupanca';
+import { ContaController } from "./src/controller/ContaController";
 
 export function main() {
 
-    let opcao: number;
+    let contas: ContaController =  new ContaController();
+    let opcao: number, agencia, tipo, saldo, limite, aniversario: number;
+    let titular: string;
+    const tipoContas =['Conta Corrente', 'Conta Poupança'];
 
     // Objeto da Classe ContaCorrente (Teste)
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
@@ -49,7 +53,7 @@ export function main() {
         colors.reset);
 
         console.log("Entre com a opção desejada: ");
-        opcao = readlinesync.questionInt("");
+        opcao = leia.questionInt("");
 
         if (opcao == 9) {
             console.log(colors.fg.greenstrong, 
@@ -63,12 +67,27 @@ export function main() {
             case 1:
                 console.log(colors.fg.whitestrong, 
                     "\n\nCriar Conta\n\n", colors.reset);
+
+                console.log("Digite o Número da agência: ")
+                agencia = leia.questionInt("")
+
+                console.log("Digite o Nome do titular da conta: ")
+                titular = leia.question("")
+
+                console.log("Digite o tipo da conta: ")
+                tipo = leia.keyInSelect(tipoContas,"",{cancel: false}) + 1;
+
+                console.log("Digite o saldo da conta: ")
+                saldo = leia.questionFloat("")
+
                 
                 keyPress()
                 break;
             case 2:
                 console.log(colors.fg.whitestrong, 
                     "\n\nListar todas as Contas\n\n", colors.reset);
+
+                    contas.listarTodas();
 
                 keyPress()
                 break;
@@ -131,7 +150,7 @@ function sobre(): void {
 function keyPress(): void {
     console.log(colors.reset, "");
     console.log("\nPressione enter para continuar...");
-    readlinesync.prompt();
+    leia.prompt();
 }
 
 main();
