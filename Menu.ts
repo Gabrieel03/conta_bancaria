@@ -10,7 +10,7 @@ export function main() {
     let contas: ContaController = new ContaController();
     let opcao, numero, agencia, tipo, saldo, limite, aniversario, valor, numeroDestino: number
     let titular: string;
-    const tipoContas = ['Conta Corrente', 'Conta Poupança'];
+    const tipoContas = ['Conta Corrente', 'Conta Poupanca'];
 
     // Objeto da Classe ContaCorrente (Teste)
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
@@ -64,11 +64,12 @@ export function main() {
         }
 
         switch (opcao) {
+            
             case 1:
                 console.log(colors.fg.whitestrong,
                     "\n\nCriar Conta\n\n", colors.reset);
 
-                console.log("Digite o Número da agência: ")
+                console.log("Digite o Número da agencia: ")
                 agencia = leia.questionInt("")
 
                 console.log("Digite o Nome do titular da conta: ")
@@ -80,17 +81,30 @@ export function main() {
                 console.log("Digite o saldo da conta: ")
                 saldo = leia.questionFloat("")
 
-
+                switch(tipo){
+                    case 1:
+                        console.log("Digite o limite da conta (R$): ")
+                        limite = leia.questionFloat("")
+                        contas.cadastrar(
+                            new ContaCorrente(contas.gerarNumero(),agencia,tipo,titular,saldo,limite));
+                            break;
+                    case 2:
+                        console.log("Digite o dia do aniversario da Conta Poupança: ");
+                        aniversario =  leia.questionInt("");
+                        contas.cadastrar(new ContaPoupanca(contas.gerarNumero(),agencia,tipo,titular,saldo,aniversario));
+                        break
+                }
                 keyPress()
                 break;
+
             case 2:
                 console.log(colors.fg.whitestrong,
                     "\n\nListar todas as Contas\n\n", colors.reset);
 
                 contas.listarTodas();
-
                 keyPress()
                 break;
+
             case 3:
                 console.log(colors.fg.whitestrong,
                     "\n\nConsultar dados da Conta - por número\n\n", colors.reset);
@@ -98,9 +112,9 @@ export function main() {
                 console.log("Digite o número da Conta: ")
                 numero = leia.questionInt("")
                 contas.procurarPorNumero(numero);
-
                 keyPress()
                 break;
+
             case 4:
                 console.log(colors.fg.whitestrong,
                     "\n\nAtualizar dados da Conta\n\n", colors.reset);
@@ -137,11 +151,11 @@ export function main() {
 
                 } else {
                     console.log(colors.fg.red, "\nA Conta numero: " + numero +
-                        "Não foi encontrada!", colors.reset)
+                        " Não foi encontrada!", colors.reset)
                 }
-
                 keyPress()
                 break;
+
             case 5:
                 console.log(colors.fg.whitestrong,
                     "\n\nApagar uma Conta\n\n", colors.reset);
@@ -149,9 +163,9 @@ export function main() {
                 console.log("Digite o numero da conta: ");
                 numero = leia.questionInt("");
                 contas.deletar(numero);
-
                 keyPress()
                 break;
+
             case 6:
                 console.log(colors.fg.whitestrong,
                     "\n\nSaque\n\n", colors.reset);
@@ -163,9 +177,9 @@ export function main() {
                     valor =  leia.questionFloat("");
 
                     contas.sacar(numero, valor);
-
                 keyPress()
                 break;
+
             case 7:
                 console.log(colors.fg.whitestrong,
                     "\n\nDepósito\n\n", colors.reset);
@@ -174,16 +188,31 @@ export function main() {
                     numero = leia.questionInt("");
 
                     console.log("\nDigite o valor do Deposito (R$)")
-                    
+                    valor = leia.questionFloat("")
 
+                    contas.depositar(numero, valor)
                 keyPress()
                 break;
+
             case 8:
                 console.log(colors.fg.whitestrong,
                     "\n\nTransferência entre Contas\n\n", colors.reset);
 
+                    console.log("Digite o número da conta de origem: ")
+                    numero = leia.questionInt("")
+
+                    
+                    console.log("Digite o número da conta de Destino: ")
+                    numeroDestino = leia.questionInt("")
+
+                    
+                    console.log("Digite o valor do depósito (R$): ")
+                    valor = leia.questionInt("")
+                    
+                    contas.transferir(numero,numeroDestino,valor)
                 keyPress()
                 break;
+
             default:
                 console.log(colors.fg.whitestrong,
                     "\nOpção Inválida!\n", colors.reset);

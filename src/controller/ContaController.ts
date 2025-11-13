@@ -18,7 +18,7 @@ export class ContaController implements ContaRepository {
     cadastrar(conta: Conta): void {
         this.listaContas.push(conta);
         console.log(colors.fg.green, "\nA Conta número: " + conta.numero +
-            "Foi criada com sucesso!", colors.reset)
+            " Foi criada com sucesso!", colors.reset)
     }
 
     public gerarNumero(): number {
@@ -44,8 +44,8 @@ export class ContaController implements ContaRepository {
         if (buscaConta != null) {
             buscaConta.visualizar()
         } else
-            console.log(colors.fg.red, "\nA conta numero: " + numero
-                + "não foi encontrada!", colors.reset)
+            console.log(colors.fg.red, "\nA Conta número: " + numero
+                + "Não foi encontrada!", colors.reset)
     }
 
     atualizar(conta: Conta): void {
@@ -53,11 +53,11 @@ export class ContaController implements ContaRepository {
 
         if (buscaConta != null) {
             this.listaContas[this.listaContas.indexOf(buscaConta)] = conta;
-            console.log(colors.fg.green, "\nA Conta numero: " + conta.numero +
-                "Foi atulizada com sucesso!", colors.reset)
+            console.log(colors.fg.green, "\nA Conta número: " + conta.numero +
+                " Foi atulizada com sucesso!", colors.reset)
         } else
-            console.log(colors.fg.red, "\nA Conta numero: " + conta.numero +
-                "Não foi atulizada!", colors.reset)
+            console.log(colors.fg.red, "\nA Conta número: " + conta.numero +
+                " Não foi atulizada!", colors.reset)
 
     }
 
@@ -66,11 +66,11 @@ export class ContaController implements ContaRepository {
 
         if (buscaConta != null) {
             this.listaContas.splice(this.listaContas.indexOf(buscaConta), 1);
-            console.log(colors.fg.green, "\nA Conta numero: " + numero +
-                "Foi deletada com sucesso!", colors.reset)
+            console.log(colors.fg.green, "\nA Conta número: " + numero +
+                " Foi deletada com sucesso!", colors.reset)
         } else {
-            console.log(colors.fg.red, "\nA conta numero: " + numero +
-                "Não foi encontrada!", colors.reset)
+            console.log(colors.fg.red, "\nA conta número: " + numero +
+                " Não foi encontrada!", colors.reset)
         }
     }
 
@@ -81,9 +81,9 @@ export class ContaController implements ContaRepository {
 
             if (conta.sacar(valor) == true)
                 console.log(colors.fg.green, "\nO Saque na Conta número: " + numero +
-                    "Foi efetuado com sucesso!", colors.reset);
+                    " Foi efetuado com sucesso!", colors.reset);
         } else
-            console.log(colors.fg.red, "\nConta numero: " + numero +
+            console.log(colors.fg.red, "\nConta número: " + numero +
                 " não foi encotrada!", colors.reset)
     }
 
@@ -93,10 +93,10 @@ export class ContaController implements ContaRepository {
         if (conta != null) {
             conta.depositar(valor)
             console.log(colors.fg.green, "\nO Deposito na Conta número: " + numero +
-                "Foi efetuado com sucesso!", colors.reset);
+                " Foi efetuado com sucesso!", colors.reset);
         } else
             console.log(colors.fg.red, "\nConta numero: " + numero +
-                " não foi encotrada!", colors.reset)
+                " Não foi encotrada!", colors.reset)
     }
 
     public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
@@ -106,10 +106,10 @@ export class ContaController implements ContaRepository {
         if (contaOrigem != null && contaDestino != null) {
             if (contaOrigem.sacar(valor) == true) {
                 console.log(colors.fg.green, "\nA transferencia da Conta número: " + numeroOrigem +
-                    "para a conta numero:" + numeroDestino + "foi efetuada com sucesso!", colors.reset);
+                    " para a conta número:" + numeroDestino + " foi efetuada com sucesso!", colors.reset);
             }
         } else
-            console.log(colors.fg.red, "\nConta numero: " + numeroOrigem +
-                " não foi encotrada!", colors.reset)
+            console.log(colors.fg.red, "\nConta número: " + numeroOrigem +
+                " Não foi encotrada!", colors.reset)
     }
 } 
