@@ -7,10 +7,10 @@ import { ContaController } from "./src/controller/ContaController";
 
 export function main() {
 
-    let contas: ContaController =  new ContaController();
-    let opcao: number, agencia, tipo, saldo, limite, aniversario: number;
+    let contas: ContaController = new ContaController();
+    let opcao, numero, agencia, tipo, saldo, limite, aniversario, valor, numeroDestino: number
     let titular: string;
-    const tipoContas =['Conta Corrente', 'Conta Poupança'];
+    const tipoContas = ['Conta Corrente', 'Conta Poupança'];
 
     // Objeto da Classe ContaCorrente (Teste)
     const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
@@ -31,8 +31,8 @@ export function main() {
 
     while (true) {
 
-        console.log(colors.fg.yellow, 
-                    "*****************************************************");
+        console.log(colors.fg.yellow,
+            "*****************************************************");
         console.log("                                                     ");
         console.log("                BANCO DO BRAZIL COM Z                ");
         console.log("                                                     ");
@@ -49,14 +49,14 @@ export function main() {
         console.log("            9 - Sair                                 ");
         console.log("                                                     ");
         console.log("*****************************************************");
-        console.log("                                                     ", 
-        colors.reset);
+        console.log("                                                     ",
+            colors.reset);
 
         console.log("Entre com a opção desejada: ");
         opcao = leia.questionInt("");
 
         if (opcao == 9) {
-            console.log(colors.fg.greenstrong, 
+            console.log(colors.fg.greenstrong,
                 "\nBanco do Brazil com Z - O seu Futuro começa aqui!");
             sobre();
             console.log(colors.reset, "");
@@ -65,7 +65,7 @@ export function main() {
 
         switch (opcao) {
             case 1:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nCriar Conta\n\n", colors.reset);
 
                 console.log("Digite o Número da agência: ")
@@ -75,60 +75,117 @@ export function main() {
                 titular = leia.question("")
 
                 console.log("Digite o tipo da conta: ")
-                tipo = leia.keyInSelect(tipoContas,"",{cancel: false}) + 1;
+                tipo = leia.keyInSelect(tipoContas, "", { cancel: false }) + 1;
 
                 console.log("Digite o saldo da conta: ")
                 saldo = leia.questionFloat("")
 
-                
+
                 keyPress()
                 break;
             case 2:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nListar todas as Contas\n\n", colors.reset);
 
-                    contas.listarTodas();
+                contas.listarTodas();
 
                 keyPress()
                 break;
             case 3:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nConsultar dados da Conta - por número\n\n", colors.reset);
+
+                console.log("Digite o número da Conta: ")
+                numero = leia.questionInt("")
+                contas.procurarPorNumero(numero);
 
                 keyPress()
                 break;
             case 4:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nAtualizar dados da Conta\n\n", colors.reset);
+
+                console.log("Digite o número da conta:")
+                numero = leia.questionInt("")
+
+                let conta = contas.buscarNoArray(numero)
+
+                if (conta != null) {
+                    console.log("Digite o numero da agnecia: ")
+                    agencia = leia.questionInt("")
+
+                    console.log("Digite o Nome do Titular: ")
+                    titular = leia.question("")
+
+                    tipo = conta.tipo;
+
+                    console.log("\nDigite o saldo da conta (R$): ")
+                    saldo = leia.questionFloat("")
+
+                    switch (tipo) {
+                        case 1:
+                            console.log("Digite o limite da conta (R$): ")
+                            limite = leia.questionFloat("");
+                            contas.atualizar(new ContaCorrente(numero, agencia, tipo, titular, saldo, limite));
+                            break
+                        case 2:
+                            console.log("Digite o dia do aniversaio da Conta Poupança: ");
+                            aniversario = leia.questionInt("")
+                            contas.atualizar(new ContaPoupanca(numero, agencia, tipo, titular, saldo, aniversario));
+                            break;
+                    }
+
+                } else {
+                    console.log(colors.fg.red, "\nA Conta numero: " + numero +
+                        "Não foi encontrada!", colors.reset)
+                }
 
                 keyPress()
                 break;
             case 5:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nApagar uma Conta\n\n", colors.reset);
+
+                console.log("Digite o numero da conta: ");
+                numero = leia.questionInt("");
+                contas.deletar(numero);
 
                 keyPress()
                 break;
             case 6:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nSaque\n\n", colors.reset);
+
+                    console.log("Digite o número da Conta: ");
+                    numero =  leia.questionInt("");
+
+                    console.log("\nDigite o valor do Saque (R$): ");
+                    valor =  leia.questionFloat("");
+
+                    contas.sacar(numero, valor);
 
                 keyPress()
                 break;
             case 7:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nDepósito\n\n", colors.reset);
+
+                    console.log("Digite o número da Conta: ");
+                    numero = leia.questionInt("");
+
+                    console.log("\nDigite o valor do Deposito (R$)")
+                    
 
                 keyPress()
                 break;
             case 8:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\n\nTransferência entre Contas\n\n", colors.reset);
 
                 keyPress()
                 break;
             default:
-                console.log(colors.fg.whitestrong, 
+                console.log(colors.fg.whitestrong,
                     "\nOpção Inválida!\n", colors.reset);
 
                 keyPress()
