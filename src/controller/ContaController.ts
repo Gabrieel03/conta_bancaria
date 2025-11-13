@@ -1,5 +1,5 @@
 import { Conta } from "../model/Conta";
-import { ContaRepository } from "../repository/ContaRepository";
+import { ContaRepository } from "../Repository/ContaRepository";
 import { colors } from "../util/Colors";
 
 
